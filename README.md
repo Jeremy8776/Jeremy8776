@@ -60,12 +60,7 @@ Smaller things:
 
 ## The pictures
 
-<p>
-  <a href="https://jeremywalderwillows.co.uk/work/details/pandora-celebration-collection--mmwknucq"><img src="assets/still-pandora.webp" width="24%" alt="Pearl drop earrings on pink satin, for Pandora."></a>
-  <a href="https://jeremywalderwillows.co.uk/work/details/zalando-zeitgeist-trend-forecast--mmwn732j"><img src="assets/still-zalando.webp" width="24%" alt="A woman sitting in a large glass bubble in a field, for Zalando."></a>
-  <a href="https://jeremywalderwillows.co.uk/work/details/sarilla-posters--mmxfrrg6"><img src="assets/still-sarilla.webp" width="24%" alt="A poster for Sarilla: a green drink on a stack of limes and flowers."></a>
-  <a href="https://jeremywalderwillows.co.uk/work/details/white-label-sports-imagery--mmxft4tq"><img src="assets/still-sports.webp" width="24%" alt="An American football player ready to throw."></a>
-</p>
+<p><a href="https://jeremywalderwillows.co.uk/work/details/pandora-celebration-collection--mmwknucq"><img src="assets/still-pandora.webp" width="25%" alt="Pearl drop earrings on pink satin, for Pandora."></a><a href="https://jeremywalderwillows.co.uk/work/details/zalando-zeitgeist-trend-forecast--mmwn732j"><img src="assets/still-zalando.webp" width="25%" alt="A woman sitting in a large glass bubble in a field, for Zalando."></a><a href="https://jeremywalderwillows.co.uk/work/details/sarilla-posters--mmxfrrg6"><img src="assets/still-sarilla.webp" width="25%" alt="A poster for Sarilla: a green drink on a stack of limes and flowers."></a><a href="https://jeremywalderwillows.co.uk/work/details/white-label-sports-imagery--mmxft4tq"><img src="assets/still-sports.webp" width="25%" alt="An American football player ready to throw."></a></p>
 
 AI campaign work for Pandora and Zalando at Maison Meta, and for Sarilla and sports imagery at Optikka. For Pandora we made 53 images in
 five days, with Midjourney, Blender, ComfyUI and Photoshop. The films inside my name are from the Pandora and sports work, and from
