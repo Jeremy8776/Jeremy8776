@@ -1,21 +1,48 @@
 # The pictures on the profile
 
-Two scripts make everything in `assets/`. Nothing runs on a timer: run them by hand, then commit.
+The profile is one long picture: linked scenes on top of each other, with no space between them. Nothing here runs on a
+timer. Run it by hand, look at the result, then commit.
 
 ```
-python tools/make_banner.py
-python tools/make_posters.py
+python tools/make_all.py               every scene
+python tools/make_all.py veil craft    only these
+python tools/readme.py                 the README, with the links and the alt texts
 ```
 
-You need Python 3.11 or later with Pillow, the free Figtree font, and for the banner `ffmpeg` with `libwebp_anim`.
-On Jeremy's PC, Pillow is in `C:\Users\jerem\AppData\Local\hermes\hermes-agent\venv\Scripts\python.exe`.
+**Do not edit `README.md` by hand.** Change the words in `readme.py`. A space between two pictures would show as a gap.
 
-| Script | Makes | From |
+You need Python 3.11 or later with Pillow, NumPy, fontTools and uharfbuzz, the free fonts Figtree and Cascadia Mono, and
+`ffmpeg` for the opening. The Translater tile takes its Chinese letters from Microsoft YaHei, which comes with Windows. On
+Jeremy's PC all of the Python parts are in `C:\Users\jerem\AppData\Local\hermes\hermes-agent\venv\Scripts\python.exe`.
+
+| File | Makes | What happens |
 |---|---|---|
-| `make_banner.py` | `banner.webp`, and `banner-still.webp` for people who want less motion | Three films on the portfolio. `CUTS` says which seconds are used |
-| `make_posters.py` | `poster-*.webp` | The banner in each project's own repo. Veil is drawn here, and Craft is a crop of the launcher's screenshot |
+| `scene_opening.py` | `opening.webp` | A campaign film, and the camera pulls back until it plays inside the name. `CUTS` says which seconds are used |
+| `scene_craft.py` | `craft.webp` | One Craft app after another fills the scene, with the animal of its own icon |
+| `scene_veil.py` | `veil.svg` | The letters talk on a call. Then you see what everyone else gets: noise |
+| `scene_aimodeldb.py` | `aimodeldb.svg` | The list runs past, stops, and one row opens into the name |
+| `scene_groundjump.py` | `groundjump.svg` | "Press every button." The droplet does |
+| `scene_reshell.py` | `reshell.svg` | One line of a text file changes, and the desktop follows |
+| `scene_armoze.py` | `armoze.webp` | The O is drawn as a zone, then a route |
+| `scene_tiles.py` | four small `.svg` | Rust UI Live, Translater, Cairn, ParkMap |
+| `scene_ending.py` | `credits.svg`, `hello.svg`, `link-*.svg` | The credits, a hello and three links |
 
-Sources are downloaded once into `_inputs/`, which git ignores. **When a project gets a new banner, delete `_inputs/` and run
-`make_posters.py` again.**
+The rest is shared: `common.py` (sources, sizes, colours), `letters.py` (words as outlines), `svg.py` (animated SVG),
+`pixels.py` and `webp.py` (animated WebP), `droplet.py` (Groundjump's droplet, from the app's own formulas).
 
-The ArtCraft logo has its own licence that does not allow use on other pages. Do not add it here.
+## Rules that are easy to break
+
+- **SVG where possible, WebP only for film, engravings and the map.** GitHub shows an SVG as a picture: no scripts, no
+  fonts and no other files inside. So words are outlines, and everything is drawn with shapes.
+- **Every scene must also be a good still picture**, for people who ask for less motion. An SVG does this by itself. A WebP
+  has a second file, `*-still.webp`.
+- **No words smaller than 42 units** of a scene that is 1200 wide. `svg.py` stops with an error. Smaller words cannot be
+  read on a phone.
+- **Use real logos and icons from the project's repo.** The Craft app icons are MIT or Apache-2.0. The ArtCraft logo and "A"
+  mark have their own licence, which does not allow use here.
+- Sources are fetched once into `_inputs/`, which git ignores. The map alone is 53 MB. Delete the folder to fetch them again.
+
+## Preview
+
+`gh api markdown -f mode=gfm -f context=Jeremy8776/Jeremy8776 -f text="$(cat README.md)"` gives the page as GitHub makes it.
+Do not use `mode=markdown`: it takes linked `<picture>` tags apart, which the real page does not.
