@@ -1,11 +1,11 @@
-"""Makes the small pictures: one poster for each project, and the row of campaign stills.
+"""Makes the poster for each project.
 
 Four projects have a banner in their own repo, and it is only made smaller here. Run this again
 when one of those changes. Needs Pillow.
 """
 from PIL import Image, ImageDraw
 
-from common import ASSETS, RAW, SITE, cover, font, source
+from common import ASSETS, RAW, cover, font, source
 
 WIDE, HIGH = 1000, 375
 
@@ -16,13 +16,6 @@ BANNERS = {
     "armoze": "Jeremy8776/ARMOZE-Map-Editor/HEAD/docs/art/banner.jpg",
 }
 LAUNCHER = "storytold/craft-launcher/HEAD/docs/screenshots/artcraft-launcher-design-grid-dark.png"
-# name: file on the portfolio, which part stays (across, down)
-STILLS = {
-    "pandora": ("mmwknucq/1773919601979-586.webp", 0.42, 0.5),
-    "zalando": ("mmwn732j/1773919670239-520.webp", 0.5, 0.6),
-    "sarilla": ("mmxfrrg6/1773922755829-773.webp", 0.5, 0.0),
-    "sports": ("mmxft4tq/1773922808812-802.webp", 0.52, 0.5),
-}
 
 
 def save(image: Image.Image, name: str) -> None:
@@ -66,8 +59,6 @@ def main() -> None:
         save(cover(banner, WIDE, HIGH), f"poster-{name}")
     save(veil(), "poster-veil")
     save(craft(), "poster-craft")
-    for name, (path, across, down) in STILLS.items():
-        save(cover(Image.open(source(f"{name}.webp", SITE + path)).convert("RGB"), 480, 600, across, down), f"still-{name}")
 
 
 if __name__ == "__main__":

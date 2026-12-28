@@ -58,15 +58,6 @@ Smaller things:
 - **[Cairn](https://github.com/Jeremy8776/cairn)**: a small tray app for the Mountain Everest Max keyboard, in place of Base Camp.
 - **[ParkMap](https://github.com/Jeremy8776/parkmap)**: who owns a road, who enforces it, and when the permit zone applies. It starts with Newham, London.
 
-## The pictures
-
-<p><a href="https://jeremywalderwillows.co.uk/work/details/pandora-celebration-collection--mmwknucq"><img src="assets/still-pandora.webp" width="25%" alt="Pearl drop earrings on pink satin, for Pandora."></a><a href="https://jeremywalderwillows.co.uk/work/details/zalando-zeitgeist-trend-forecast--mmwn732j"><img src="assets/still-zalando.webp" width="25%" alt="A woman sitting in a large glass bubble in a field, for Zalando."></a><a href="https://jeremywalderwillows.co.uk/work/details/sarilla-posters--mmxfrrg6"><img src="assets/still-sarilla.webp" width="25%" alt="A poster for Sarilla: a green drink on a stack of limes and flowers."></a><a href="https://jeremywalderwillows.co.uk/work/details/white-label-sports-imagery--mmxft4tq"><img src="assets/still-sports.webp" width="25%" alt="An American football player ready to throw."></a></p>
-
-AI campaign work for Pandora and Zalando at Maison Meta, and for Sarilla and sports imagery at Optikka. For Pandora we made 53 images in
-five days, with Midjourney, Blender, ComfyUI and Photoshop. The films inside my name are from the Pandora and sports work, and from
-[Lu](https://jeremywalderwillows.co.uk/work/details/lu-synthetic-character-consistency-study--mps9frub), my own study of how well AI can keep one
-character the same. [See the rest](https://jeremywalderwillows.co.uk).
-
 ## Work with me
 
 I am open to permanent roles, freelance projects and consulting, with limited availability. I prefer remote, and hybrid is fine.
