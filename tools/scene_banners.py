@@ -68,12 +68,17 @@ def translater() -> None:
     scene.save("translater", BANNERS)
 
 
-def cairn() -> None:
-    """The letters are keys. The dial of the icon turns, and its light runs out over the board."""
+def cairn(name: str = "cairn", more: int = 0) -> None:
+    """The letters are keys. The dial of the icon turns, and its light runs out over the board.
+
+    `more` rows of small keys go above the rest. The profile needs a taller picture than the repo of Cairn."""
     red, amber, plum, dim, loop = "#e8384f", "#ffb400", "#5b1230", "#86264c", 3.2
-    scene = Scene(580, plum)
+    edge = 49 if more else 40
+    top = edge + 66 * more  # of the letters and the dial
+    floor = top + 340 + edge
+    scene = Scene(floor + 160, plum)
     dial, right = 340, WIDE - SIDE - 340
-    board, hub = right - 14 - SIDE, (right + 56 * dial / 256, 40 + 200 * dial / 256)
+    board, hub = right - 14 - SIDE, (right + 56 * dial / 256, top + 200 * dial / 256)
 
     def key(name: str, x: float, y: float, w: float, h: float, r: float, char: str = "") -> None:
         scene.add(rect(x, y, w, h, dim, r, f'class="{name}"'))
@@ -84,15 +89,20 @@ def cairn() -> None:
         scene.move(name, loop, [(0, off), (on, off), (on + 0.12, f"fill:{amber}"), (on + 0.4, f"fill:{red}"), (on + 1.0, off), (loop, off)])
 
     small, big = (board - 10 * 12) / 11, (board - 4 * 14) / 5
-    for row, y in enumerate((40, 326)):
+    for row, y in enumerate((top, top + 286)):
         for col in range(11):
             key(f"k{row}x{col}", SIDE + col * (small + 12), y, small, 54, 12)
+    over = (dial - 4 * 12) / 5  # the keys above the dial
+    for row in range(more):
+        for col in range(16):
+            x = SIDE + col * (small + 12) if col < 11 else right + (col - 11) * (over + 12)
+            key(f"m{row}x{col}", x, edge + 66 * row, small if col < 11 else over, 54, 12)
     for i, char in enumerate("Cairn"):
-        key(f"c{i}", SIDE + i * (big + 14), 106, big, 208, 26, char)
-    scene.add(f'<g transform="translate({right} 40) scale({dial / 256:.4f})">{cairn_key(red, amber, plum)}</g>')
+        key(f"c{i}", SIDE + i * (big + 14), top + 66, big, 208, 26, char)
+    scene.add(f'<g transform="translate({right} {top}) scale({dial / 256:.4f})">{cairn_key(red, amber, plum)}</g>')
     scene.move("hand", loop, [(0, "transform:rotate(0)", "cubic-bezier(.5,0,.2,1)"), (loop, "transform:rotate(360deg)")])
-    scene.add(rect(0, 420, WIDE, 160, red), line("Runs the Everest Max keyboard from the tray.", 518, "#fff"))
-    scene.save("cairn", BANNERS)
+    scene.add(rect(0, floor, WIDE, 160, red), line("Runs the Everest Max keyboard from the tray.", floor + 98, "#fff"))
+    scene.save(name, BANNERS)
 
 
 def parkmap() -> None:
@@ -122,6 +132,7 @@ def main() -> None:
     rust_ui_live()
     translater()
     cairn()
+    cairn("cairn-tall", more=2)  # as tall as Reshell, which is beside it on the profile
     parkmap()
     scene_craft.main("Open source creative apps, in Rust.", BANNERS)
 

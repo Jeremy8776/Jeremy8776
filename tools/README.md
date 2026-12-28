@@ -1,6 +1,6 @@
 # The pictures on the profile
 
-The profile is one picture: the opening, three links, the projects two in a row, and a hello, with no space between them. Nothing here runs on a
+The profile is one picture: the opening, three links, the projects two in a row, and a hello. Nothing here runs on a
 timer. Run it by hand, look at the result, then commit.
 
 ```
@@ -9,7 +9,8 @@ python tools/make_all.py veil craft    only these
 python tools/readme.py                 the README, with the links and the alt texts
 ```
 
-**Do not edit `README.md` by hand.** Change the words in `readme.py`. A space between two pictures would show as a gap.
+**Do not edit `README.md` by hand.** Change the words in `readme.py`. The gaps between the pictures are inside the pictures: `cards.py`
+adds them. Run it after a change to one scene, or use `make_all.py`, which does it for you.
 
 You need Python 3.11 or later with Pillow, NumPy, fontTools and uharfbuzz, the free fonts Figtree and Cascadia Mono, and
 `ffmpeg` for the opening. The Translater tile takes its Chinese letters from Microsoft YaHei, which comes with Windows. On
@@ -26,7 +27,8 @@ Jeremy's PC all of the Python parts are in `C:\Users\jerem\AppData\Local\hermes\
 | `scene_armoze.py` | `armoze.webp` | The O is drawn as a zone, then a route |
 | `scene_tiles.py` | four small `.svg` | Rust UI Live, Translater, Cairn, ParkMap |
 | `scene_ending.py` | `credits.svg`, `hello.svg`, `link-*.svg` | The credits, a hello and three links |
-| `scene_banners.py` | `banners/` | Wide banners for the READMEs of Rust UI Live, Translater, Cairn, ParkMap and the Craft launcher |
+| `cards.py` | `assets/cards/` | The scenes of the grid, the links and the wide banners again, with a clear edge around them |
+| `scene_banners.py` | `banners/` | Wide banners for the READMEs of Rust UI Live, Translater, Cairn, ParkMap and the Craft launcher. `cairn-tall.svg` is for the profile only |
 
 The profile shows the four wide project banners from `banners/`. The Craft launcher's one is only for that repo. Each project has its
 own copy of its banner at the top of its README, so copy the file there again when you change a scene. The small tiles and the
