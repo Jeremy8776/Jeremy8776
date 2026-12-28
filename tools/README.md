@@ -1,6 +1,6 @@
 # The pictures on the profile
 
-The profile is one picture: the opening, three links, the projects two in a row, and a hello. Nothing here runs on a
+The profile is one picture: three links, the projects two in a row, and a hello. Nothing here runs on a
 timer. Run it by hand, look at the result, then commit.
 
 ```
@@ -31,8 +31,8 @@ Jeremy's PC all of the Python parts are in `C:\Users\jerem\AppData\Local\hermes\
 | `scene_banners.py` | `banners/` | Wide banners for the READMEs of Rust UI Live, Translater, Cairn, ParkMap and the Craft launcher. |
 
 The profile shows the four wide project banners from `banners/`. The Craft launcher's one is only for that repo. Each project has its
-own copy of its banner at the top of its README, so copy the file there again when you change a scene. The small tiles and the
-credits are not on the page now, but their scripts still work, and the wide banners use parts of the tiles.
+own copy of its banner at the top of its README, so copy the file there again when you change a scene. The opening, the small tiles and
+the credits are not on the page now, but their scripts still work, and the wide banners use parts of the tiles.
 
 The rest is shared: `common.py` (sources, sizes, colours), `letters.py` (words as outlines), `svg.py` (animated SVG),
 `pixels.py` and `webp.py` (animated WebP), `droplet.py` (Groundjump's droplet, from the app's own formulas).

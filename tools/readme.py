@@ -10,10 +10,6 @@ FULL, HALF, THIRD = "100%", "50%", "33.33%"
 
 # picture, where a click goes, how wide, what it shows and the facts (this is the text of the page for a screen reader)
 PAGE = [
-    ("assets/opening.webp", SITE, FULL,
-     "Jeremy. I direct the pictures, and I build the software. Campaign films play inside the letters of the "
-     "name. Jeremy Walder-Willows is an art director and creative technologist in London, with ten years in "
-     "fashion and commercial images."),
     ("assets/cards/link-portfolio.svg", SITE, THIRD,
      "Portfolio"),
     ("assets/cards/link-linkedin.svg", "https://www.linkedin.com/in/jeremy-walder-willows", THIRD,
