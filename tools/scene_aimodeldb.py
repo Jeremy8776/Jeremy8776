@@ -1,11 +1,11 @@
 """AI Model DB: an endless list runs past, stops, and the row in the middle opens into the name."""
-from common import BLACK, SIDE, WIDE
+from common import BLACK, HIGH, SIDE, WIDE
 from letters import fit
 from svg import Scene, group, line, path, rect, words
 
-LOOP, HIGH, FLOOR = 8.0, 640, 500
+LOOP, FLOOR = 8.0, 480
 ROW, PURPLE = 84, "#8b5cf6"
-MIDDLE, OPEN = 250, 244  # the middle of the list, and how high the open row is
+MIDDLE, OPEN = 240, 244  # the middle of the list, and how high the open row is
 # Real entries, with the licence that each one states.
 ROWS = [
     ("Qwen/Qwen3-8B", "Apache-2.0"), ("microsoft/playwright-mcp", "MCP server"), ("deepseek-ai/DeepSeek-R1", "MIT"),
@@ -61,7 +61,7 @@ def main() -> None:
     scene.move("bar", LOOP, [(0, shut), (STOP - 0.02, shut), (STOP, shut.replace("opacity:0", "opacity:1"), "cubic-bezier(.2,1.5,.4,1)"), (GROWN, open_), (CLOSE, open_, "ease-in"),
                              (START, shut.replace("opacity:0", "opacity:1")), (START + 0.02, shut), (LOOP, shut)])
     scene.add(rect(0, FLOOR, WIDE, HIGH - FLOOR, PURPLE))
-    scene.add(line("AI models, MCP servers and skills, in one list.", 588, "#0a0a0b", 50))
+    scene.add(line("AI models, MCP servers and skills, in one list.", 568, "#0a0a0b", 50))
     scene.save("aimodeldb")
 
 

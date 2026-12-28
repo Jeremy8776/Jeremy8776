@@ -28,7 +28,7 @@ Jeremy's PC all of the Python parts are in `C:\Users\jerem\AppData\Local\hermes\
 | `scene_tiles.py` | four small `.svg` | Rust UI Live, Translater, Cairn, ParkMap |
 | `scene_ending.py` | `credits.svg`, `hello.svg`, `link-*.svg` | The credits, a hello and three links |
 | `cards.py` | `assets/cards/` | The scenes of the grid, the links and the wide banners again, with a clear edge around them |
-| `scene_banners.py` | `banners/` | Wide banners for the READMEs of Rust UI Live, Translater, Cairn, ParkMap and the Craft launcher. `cairn-tall.svg` is for the profile only |
+| `scene_banners.py` | `banners/` | Wide banners for the READMEs of Rust UI Live, Translater, Cairn, ParkMap and the Craft launcher. |
 
 The profile shows the four wide project banners from `banners/`. The Craft launcher's one is only for that repo. Each project has its
 own copy of its banner at the top of its README, so copy the file there again when you change a scene. The small tiles and the
@@ -43,6 +43,8 @@ The rest is shared: `common.py` (sources, sizes, colours), `letters.py` (words a
   fonts and no other files inside. So words are outlines, and everything is drawn with shapes.
 - **Every scene must also be a good still picture**, for people who ask for less motion. An SVG does this by itself. A WebP
   has a second file, `*-still.webp`.
+- **Every project scene and banner is 1200 by 620**, the size of Groundjump (`HIGH` in `common.py`). `cards.py` stops if two in a
+  row are not equally tall.
 - **No words smaller than 42 units** of a scene that is 1200 wide. `svg.py` stops with an error. Smaller words cannot be
   read on a phone. In a row of two, a phone shows the names, but the line below each name is too small to read there.
 - **Use real logos and icons from the project's repo.** The Craft app icons are MIT or Apache-2.0. The ArtCraft logo and "A"

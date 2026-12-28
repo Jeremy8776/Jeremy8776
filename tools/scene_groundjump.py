@@ -1,11 +1,11 @@
 """Groundjump: someone says "Press every button." The droplet, which is the dot of the j, does exactly that."""
-from common import INK, SIDE, WIDE
+from common import HIGH, INK, SIDE, WIDE
 from droplet import droplet
 from letters import fit, place, width
 from svg import LAP, Scene, group, line, path, rect, words
 
 YELLOW = "#facc15"
-LOOP, HIGH, FLOOR, R = 10.0, 620, 450, 50
+LOOP, FLOOR, R = 10.0, 450, 50
 FIRST, HOP = 2.6, 0.36  # when it lands on the G, and the time from letter to letter
 SINK = 26
 

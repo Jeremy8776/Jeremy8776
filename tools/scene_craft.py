@@ -7,11 +7,11 @@ from pathlib import Path
 
 from PIL import Image
 
-from common import ASSETS, INK, RAW, SIDE, WIDE, out, source
+from common import ASSETS, HIGH, INK, RAW, SIDE, WIDE, out, source
 from letters import fit
 from pixels import floor_line, mask, outlines, save_film, write
 
-HIGH, FLOOR = 640, 500
+FLOOR = 480
 APPS = ["Photo", "Light", "Vector", "Film", "Fig", "Effect", "Design", "Ani"]
 SIZE = 214
 HOLD, STEPS, STEP = 1050, 7, 45  # milliseconds of rest, and the frames of one change
@@ -36,11 +36,11 @@ def main(about: str = "Open source creative apps in Rust. I help build them.", f
         world.paste(icon, (WIDE - TALL + 14, 0), icon)
         worlds.append(world)
         grounds.append(ground)
-    craft = mask(outlines("Craft", SIDE - 6, 420, SIZE), size)
-    words = [mask(outlines(app, SIDE - 6, 226, min(SIZE, fit(app, 560))), size) for app in APPS]
+    craft = mask(outlines("Craft", SIDE - 6, 406, SIZE), size)
+    words = [mask(outlines(app, SIDE - 6, 212, min(SIZE, fit(app, 560))), size) for app in APPS]
     ink = Image.new("RGB", size, INK)
     base = Image.new("RGB", size, INK)
-    floor_line(base, about, 584, "#ffffff")
+    floor_line(base, about, 564, "#ffffff")
     base = base.crop((0, FLOOR, WIDE, HIGH))
 
     def finish(frame: Image.Image) -> Image.Image:

@@ -38,7 +38,7 @@ PAGE = [
     ("assets/cards/reshell.svg", MINE + "reshell", HALF,
      "Reshell: a Windows 11 desktop made of text files. One line is edited, and the dock and the clock move, "
      "change shape and change colour. Then Ctrl+Z, three times. Early version, in Rust."),
-    ("assets/cards/cairn-tall.svg", MINE + "cairn", HALF,
+    ("assets/cards/cairn.svg", MINE + "cairn", HALF,
      "Cairn: a small tray app that runs the Mountain Everest Max keyboard, in place of Base Camp."),
     ("assets/cards/armoze.webp", MINE + "ARMOZE-Map-Editor", HALF,
      "ARMOZE: draw it on the map, play it in Arma Reforger. A free editor for zones, markers and routes, which "

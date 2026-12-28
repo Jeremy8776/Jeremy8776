@@ -5,10 +5,10 @@ import math
 
 from PIL import Image, ImageDraw
 
-from common import WIDE, out, smooth, source
+from common import HIGH, WIDE, out, smooth, source
 from pixels import floor_line, save_film
 
-HIGH, FLOOR, FINE = 660, 520, 2
+FLOOR, FINE = 480, 2
 MAP = "https://github.com/Jeremy8776/ARMOZE-Map-Editor/releases/download/maps-library-v1/Belleau.png"
 DARK, ORANGE, BLUE, RED = (16, 32, 26), (255, 122, 0), (0, 87, 217), (214, 40, 57)
 LETTERS = {
@@ -19,8 +19,8 @@ LETTERS = {
     "Z": (80, [0, 0, 80, 0, 80, 26, 34, 76, 80, 76, 80, 100, 0, 100, 0, 74, 46, 24, 0, 24]),
     "E": (76, [0, 0, 76, 0, 76, 24, 24, 24, 24, 38, 62, 38, 62, 62, 24, 62, 24, 76, 76, 76, 76, 100, 0, 100]),
 }
-SCALE, GAP, TOP = 1.99, 11, 72
-ROUTE = [(92, 420), (300, 372), (452, 440), (640, 352), (838, 446), (1010, 330), (1106, 398)]
+SCALE, GAP, TOP = 1.99, 11, 52
+ROUTE = [(92, 384), (300, 336), (452, 404), (640, 316), (838, 410), (1010, 296), (1106, 362)]
 FPS, DRAW, WALK, REST = 20, (0.3, 2.6), (3.1, 5.0), 8.0
 
 
@@ -75,7 +75,7 @@ def marker(draw: ImageDraw.ImageDraw, at: tuple[float, float], second: float, en
 
 def main() -> None:
     Image.MAX_IMAGE_PIXELS = None  # the map is 6016 pixels square, and it is ours
-    field = Image.open(source("belleau.png", MAP)).convert("RGB").crop((1300, 1500, 1300 + 3000, 1500 + 1650))
+    field = Image.open(source("belleau.png", MAP)).convert("RGB").crop((1300, 1500, 1300 + 3000, 1500 + 1550))
     field = field.resize((WIDE * FINE, HIGH * FINE), Image.LANCZOS)
     shapes, way = zones(), curve(ROUTE)
     draw = ImageDraw.Draw(field)
@@ -86,7 +86,7 @@ def main() -> None:
     draw.polygon(big(ring), fill="#ffd9b8", outline=ORANGE, width=2 * FINE)  # a pale O, so the name can always be read
 
     under = Image.new("RGB", (WIDE, HIGH), DARK)
-    floor_line(under, "Draw it on the map. Play it in Arma Reforger.", 604, "#ffffff")
+    floor_line(under, "Draw it on the map. Play it in Arma Reforger.", 564, "#ffffff")
     under = under.crop((0, FLOOR, WIDE, HIGH))
     frames, times = [], []
     for n in range(round(REST * FPS)):

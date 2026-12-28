@@ -2,11 +2,11 @@
 anyone outside the call gets, which is noise, and back again."""
 import random
 
-from common import BLACK, SIDE, WIDE
+from common import BLACK, HIGH, SIDE, WIDE
 from letters import place
 from svg import Scene, group, line, path, rect, words
 
-LOOP, HIGH, FLOOR = 11.0, 620, 440
+LOOP, FLOOR = 11.0, 440
 TOP, TALL, GAP, SIDES = 36, 368, 16, 36
 EACH = (WIDE - 2 * SIDES - 3 * GAP) / 4
 TALK = [(0, 0.0, 1.5), (2, 1.5, 2.6), (1, 2.6, 3.3), (3, 3.3, 4.8), (0, 4.8, 5.6), (1, 5.6, 6.3), (2, 9.6, 11.0)]

@@ -1,10 +1,10 @@
 """Reshell: one line of a text file is edited at the top, and the desktop under it follows at every save."""
-from common import SIDE, WIDE
+from common import HIGH, SIDE, WIDE
 from letters import fit, place, width
 from svg import LAP, Scene, group, line, path, rect, words
 
 CREAM, NAVY, SKY, BLUE, CORAL = "#f3efe7", "#1d2140", "#8fd3ff", "#2149e8", "#ff6b4a"
-LOOP, HIGH, FLOOR, STRIP, TYPE = 13.0, 730, 570, 130, 74
+LOOP, FLOOR, STRIP, TYPE = 13.0, 480, 116, 74
 MOVED, SQUARE, PAINTED = (2.1, 11.0), (5.0, 10.65), (8.0, 10.3)  # when each change is saved, and undone
 KEY, VALUE = "#ffffff", "#ffd27a"
 APPS = [("L", "#45b36b"), ("H", "#8446b4"), ("W", "#43a5b8")]  # the buttons in the dock skin's own picture
@@ -36,11 +36,11 @@ def file_line(scene: Scene) -> None:
     for i, (at, key, value) in enumerate(states):
         end = states[i + 1][0] if i + 1 < len(states) else LOOP
         x = SIDE + width(key, TYPE, 600, "mono")
-        shapes = [words(key.rstrip(), SIDE, 92, TYPE, KEY, 600, "mono")]
+        shapes = [words(key.rstrip(), SIDE, 84, TYPE, KEY, 600, "mono")]
         if value:
-            shapes.append(words(value, x, 92, TYPE, VALUE, 600, "mono"))
+            shapes.append(words(value, x, 84, TYPE, VALUE, 600, "mono"))
         x += width(value, TYPE, 600, "mono") if value else 0
-        shapes.append(rect(x + 4, 30, 8, 76, CORAL))
+        shapes.append(rect(x + 4, 22, 8, 76, CORAL))
         scene.add(group(*shapes, cls=f"e{i}", more='opacity="0"' if i else ""))
         scene.show(f"e{i}", LOOP, [(at, end)])
 
@@ -54,14 +54,13 @@ def icon(x: float, y: float, size: float) -> str:
 
 def dock(x: float, y: float, upright: bool) -> str:
     """Four buttons on a panel, lying or standing."""
-    long, thick, each = 420, 110, 78
-    step = 98
-    spots = [(x + 16, y + 24 + i * step) if upright else (x + 24 + i * step, y + 16) for i in range(4)]
+    long, thick, each, step = 336, 90, 64, 78
+    spots = [(x + 13, y + 19 + i * step) if upright else (x + 19 + i * step, y + 13) for i in range(4)]
     panel = rect(x, y, thick if upright else long, long if upright else thick, NAVY, 34, 'class="paint"')
     buttons = [icon(*spots[0], each)]
     for (char, colour), (bx, by) in zip(APPS, spots[1:]):
         buttons.append(rect(bx, by, each, each, colour, 20, 'class="round20"'))
-        buttons.append(words(char, bx + each / 2, by + 57, 52, "#fff", 700, anchor="middle"))
+        buttons.append(words(char, bx + each / 2, by + 48, 44, "#fff", 700, anchor="middle"))
     return panel + "".join(buttons)
 
 
@@ -73,9 +72,9 @@ def main() -> None:
     scene.defs.append(f'<clipPath id="up">{rect(0, 0, WIDE, FLOOR + LAP, "#000")}</clipPath>')
     scene.add(group(path("".join(one.path(SIDE - 8, FLOOR + LAP) for one in letters), NAVY), more='clip-path="url(#up)"'))
 
-    scene.add(group(dock(SIDE, 160, False), cls="lying"))
-    scene.add(group(dock(1030, 142, True), cls="standing", more='transform="translate(220 0)"'))
-    clock = rect(840, 160, 300, 110, NAVY, 34, 'class="paint"') + words("10:24", 990, 240, 72, "#fff", 700, anchor="middle", more='class="ink"')
+    scene.add(group(dock(SIDE, 136, False), cls="lying"))
+    scene.add(group(dock(1050, 130, True), cls="standing", more='transform="translate(220 0)"'))
+    clock = rect(890, 136, 250, 90, NAVY, 34, 'class="paint"') + words("10:24", 1015, 202, 60, "#fff", 700, anchor="middle", more='class="ink"')
     scene.add(group(clock, cls="clock"))
 
     def between(cls: str, when: tuple[float, float], before: str, after: str, quick: float = 0.5) -> None:
@@ -84,7 +83,7 @@ def main() -> None:
 
     between("lying", MOVED, "transform:translateY(0)", "transform:translateY(-300px)")
     between("standing", MOVED, "transform:translateX(220px)", "transform:translateX(0)")
-    between("clock", MOVED, "transform:translateX(0)", "transform:translateX(-780px)")
+    between("clock", MOVED, "transform:translateX(0)", "transform:translateX(-830px)")
     # Two changes on one shape must be one rule, or the second would replace the first.
     for r in (20, 34, 58):
         scene.rules.append(f"@keyframes r{r}{{0%,{pc(SQUARE[0])}%{{rx:{r}px}}{pc(SQUARE[0] + .3)}%,{pc(SQUARE[1])}%{{rx:0px}}{pc(SQUARE[1] + .3)}%,to{{rx:{r}px}}}}"
@@ -93,7 +92,7 @@ def main() -> None:
                        f".paint{{animation:r34 {LOOP}s linear infinite,pt {LOOP}s linear infinite}}")
     scene.add(rect(0, 0, WIDE, STRIP, BLUE))
     file_line(scene)
-    scene.add(line("A Windows 11 desktop made of text files.", 672, "#fff", 50))
+    scene.add(line("A Windows 11 desktop made of text files.", 566, "#fff", 50))
     scene.save("reshell")
 
 

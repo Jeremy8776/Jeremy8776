@@ -14,7 +14,7 @@ from common import ASSETS, BANNERS
 CARDS = ASSETS / "cards"
 GAP = 20  # in the units of a scene 1200 wide, which is half of the page
 ROWS = [(ASSETS / "craft.webp", ASSETS / "aimodeldb.svg"), (ASSETS / "veil.svg", ASSETS / "groundjump.svg"),
-        (ASSETS / "reshell.svg", BANNERS / "cairn-tall.svg"), (ASSETS / "armoze.webp", BANNERS / "translater.svg"),
+        (ASSETS / "reshell.svg", BANNERS / "cairn.svg"), (ASSETS / "armoze.webp", BANNERS / "translater.svg"),
         (BANNERS / "rust-ui-live.svg", BANNERS / "parkmap.svg")]
 LINKS = [ASSETS / f"link-{name}.svg" for name in ("portfolio", "linkedin", "instagram")]
 

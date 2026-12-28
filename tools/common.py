@@ -13,6 +13,7 @@ SITE = "https://jeremywalderwillows.co.uk/img/work/"
 RAW = "https://raw.githubusercontent.com/"
 
 WIDE = 1200  # every scene is this wide. GitHub shows it at about 830, and at about 317 on a phone
+HIGH = 620  # every project scene and banner is this tall, so any two can stand side by side
 SMALLEST = 42  # so no words smaller than this: they would be unreadable on the phone
 SIDE = 60  # the names and the lines start and end this far from the edge
 
