@@ -3,9 +3,11 @@
 The animals are the apps' own icons, taken from each app's repo (MIT or Apache-2.0). They sit on one flat colour,
 so the icon's ground can run on over the whole scene. The ArtCraft logo has its own terms and is not used.
 """
+from pathlib import Path
+
 from PIL import Image
 
-from common import INK, RAW, SIDE, WIDE, out, source
+from common import ASSETS, INK, RAW, SIDE, WIDE, out, source
 from letters import fit
 from pixels import floor_line, mask, outlines, save_film, write
 
@@ -25,7 +27,7 @@ def animal(app: str) -> tuple[Image.Image, tuple[int, int, int]]:
     return icon.resize((TALL, TALL), Image.LANCZOS), ground
 
 
-def main() -> None:
+def main(about: str = "Open source creative apps in Rust. I help build them.", folder: Path = ASSETS) -> None:
     size = (WIDE, HIGH)
     worlds, grounds = [], []
     for app in APPS:
@@ -38,7 +40,7 @@ def main() -> None:
     words = [mask(outlines(app, SIDE - 6, 226, min(SIZE, fit(app, 560))), size) for app in APPS]
     ink = Image.new("RGB", size, INK)
     base = Image.new("RGB", size, INK)
-    floor_line(base, "Open source creative apps in Rust. I help build them.", 584, "#ffffff")
+    floor_line(base, about, 584, "#ffffff")
     base = base.crop((0, FLOOR, WIDE, HIGH))
 
     def finish(frame: Image.Image) -> Image.Image:
@@ -63,7 +65,7 @@ def main() -> None:
             frame.paste(new.crop((0, edge, WIDE, HIGH)), (0, edge))
             frames.append(finish(frame))
             times.append(STEP)
-    save_film("craft", frames, times, still=0, quality=78)
+    save_film("craft", frames, times, still=0, quality=78, folder=folder)
 
 
 if __name__ == "__main__":

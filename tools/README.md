@@ -26,6 +26,10 @@ Jeremy's PC all of the Python parts are in `C:\Users\jerem\AppData\Local\hermes\
 | `scene_armoze.py` | `armoze.webp` | The O is drawn as a zone, then a route |
 | `scene_tiles.py` | four small `.svg` | Rust UI Live, Translater, Cairn, ParkMap |
 | `scene_ending.py` | `credits.svg`, `hello.svg`, `link-*.svg` | The credits, a hello and three links |
+| `scene_banners.py` | `banners/` | Wide banners for the READMEs of Rust UI Live, Translater, Cairn, ParkMap and the Craft launcher |
+
+`banners/` is not shown on the profile. Each project has its own copy of its banner at the top of its README, so copy the file
+there again when you change a scene. The other projects use their scene from `assets/`.
 
 The rest is shared: `common.py` (sources, sizes, colours), `letters.py` (words as outlines), `svg.py` (animated SVG),
 `pixels.py` and `webp.py` (animated WebP), `droplet.py` (Groundjump's droplet, from the app's own formulas).

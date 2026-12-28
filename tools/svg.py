@@ -4,6 +4,8 @@ GitHub shows an SVG as an <img>: no scripts, no fonts, no other files. CSS anima
 All movement sits inside `prefers-reduced-motion: no-preference`, so the shapes as written, without
 any animation, must already be a good still picture.
 """
+from pathlib import Path
+
 from common import ASSETS, SIDE, SMALLEST, WIDE
 from letters import fit, place
 
@@ -71,11 +73,11 @@ class Scene:
                 stops.append((end, "opacity:0"))
         self.move(cls, seconds, [*stops, (seconds, stops[-1][1])], ease="step-end")
 
-    def save(self, name: str) -> None:
+    def save(self, name: str, folder: Path = ASSETS) -> None:
         style = f"<style>@media (prefers-reduced-motion:no-preference){{{''.join(self.rules)}}}</style>" if self.rules else ""
         defs = f"<defs>{''.join(self.defs)}</defs>" if self.defs else ""
-        to = ASSETS / f"{name}.svg"
-        ASSETS.mkdir(exist_ok=True)
+        to = folder / f"{name}.svg"
+        folder.mkdir(exist_ok=True)
         to.write_text(
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.wide} {self.high}" width="{self.wide}" '
             f'height="{self.high}">{style}{defs}{"".join(self.body)}</svg>\n', encoding="utf-8")

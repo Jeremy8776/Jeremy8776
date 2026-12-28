@@ -2,7 +2,7 @@
 import importlib
 import sys
 
-SCENES = ("opening", "craft", "veil", "aimodeldb", "groundjump", "reshell", "armoze", "tiles", "ending")
+SCENES = ("opening", "craft", "veil", "aimodeldb", "groundjump", "reshell", "armoze", "tiles", "ending", "banners")
 
 
 def main() -> None:

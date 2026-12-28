@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 INPUTS, ASSETS = ROOT / "_inputs", ROOT / "assets"
+BANNERS = ROOT / "banners"  # for the READMEs of the projects, not for the profile
 SITE = "https://jeremywalderwillows.co.uk/img/work/"
 RAW = "https://raw.githubusercontent.com/"
 

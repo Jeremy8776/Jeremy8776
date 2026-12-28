@@ -3,6 +3,7 @@
 Letters are drawn as polygons on a larger canvas and made smaller, so that their edges are smooth.
 """
 from collections.abc import Iterable
+from pathlib import Path
 
 from PIL import Image, ImageDraw
 
@@ -41,10 +42,10 @@ def floor_line(image: Image.Image, text: str, y: float, fill: str, most: float =
     write(image, text, SIDE, y, fit(text, WIDE - 2 * SIDE, 600, most), fill)
 
 
-def save_film(name: str, frames: list[Image.Image], times: list[int], still: int, quality: int = 80) -> None:
+def save_film(name: str, frames: list[Image.Image], times: list[int], still: int, quality: int = 80, folder: Path = ASSETS) -> None:
     """`times` are milliseconds. Frame number `still` is also saved alone, for people who want less motion."""
-    ASSETS.mkdir(exist_ok=True)
-    to = ASSETS / f"{name}.webp"
+    folder.mkdir(exist_ok=True)
+    to = folder / f"{name}.webp"
     frames[0].save(to, save_all=True, append_images=frames[1:], duration=times, loop=0, quality=quality, method=4, kmin=0, kmax=0)
-    frames[still].save(ASSETS / f"{name}-still.webp", quality=88, method=6)
+    frames[still].save(folder / f"{name}-still.webp", quality=88, method=6)
     print(f"{to.name}: {len(frames)} frames, {sum(times) / 1000:.1f} s, {to.stat().st_size / 1e6:.2f} MB")
