@@ -37,7 +37,7 @@ PAGE = [
     ("assets/cards/cairn.svg", MINE + "cairn", HALF,
      "Cairn: a small tray app that runs the Mountain Everest Max keyboard, in place of Base Camp."),
     ("assets/cards/armoze.webp", MINE + "ARMOZE-Map-Editor", HALF,
-     "ARMOZE: draw it on the map, play it in Arma Reforger. A free editor for zones, markers and routes, which "
+     "ARMOZE: draw it on the map, play it in your game. A free editor for zones, markers and routes, which "
      "go to your mod at the right coordinates."),
     ("assets/cards/translater.svg", MINE + "translater", HALF,
      "Translater: an Android interpreter for Chinese and English that works with no internet."),

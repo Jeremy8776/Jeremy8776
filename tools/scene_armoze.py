@@ -1,15 +1,15 @@
 """ARMOZE: the name stands on the map as zones. The O is drawn point by point, then a route finds its way
-from one marker to the other. The map is Belleau Wood from the app's own library, and the letters are the polygons
-of the app's banner (docs/art/scenes.js in its repo)."""
+from one marker to the other. The land is made up (`terrain.py`), and the letters are the polygons of the app's banner
+(docs/art/scenes.js in its repo)."""
 import math
 
 from PIL import Image, ImageDraw
 
-from common import HIGH, WIDE, out, smooth, source
+from common import HIGH, WIDE, out, smooth
 from pixels import floor_line, save_film
+from terrain import terrain
 
 FLOOR, FINE = 480, 2
-MAP = "https://github.com/Jeremy8776/ARMOZE-Map-Editor/releases/download/maps-library-v1/Belleau.png"
 DARK, ORANGE, BLUE, RED = (16, 32, 26), (255, 122, 0), (0, 87, 217), (214, 40, 57)
 LETTERS = {
     "A": (80, [0, 100, 0, 20, 20, 0, 37, 0, 37, 24, 24, 24, 24, 50, 56, 50, 56, 24, 43, 24, 43, 0, 60, 0, 80, 20, 80, 100, 56, 100, 56, 72, 24, 72, 24, 100]),
@@ -74,9 +74,7 @@ def marker(draw: ImageDraw.ImageDraw, at: tuple[float, float], second: float, en
 
 
 def main() -> None:
-    Image.MAX_IMAGE_PIXELS = None  # the map is 6016 pixels square, and it is ours
-    field = Image.open(source("belleau.png", MAP)).convert("RGB").crop((1300, 1500, 1300 + 3000, 1500 + 1550))
-    field = field.resize((WIDE * FINE, HIGH * FINE), Image.LANCZOS)
+    field = terrain(WIDE, HIGH, FINE)
     shapes, way = zones(), curve(ROUTE)
     draw = ImageDraw.Draw(field)
     for char, points in shapes.items():
@@ -86,7 +84,7 @@ def main() -> None:
     draw.polygon(big(ring), fill="#ffd9b8", outline=ORANGE, width=2 * FINE)  # a pale O, so the name can always be read
 
     under = Image.new("RGB", (WIDE, HIGH), DARK)
-    floor_line(under, "Draw it on the map. Play it in Arma Reforger.", 564, "#ffffff")
+    floor_line(under, "Draw it on the map. Play it in your game.", 564, "#ffffff")
     under = under.crop((0, FLOOR, WIDE, HIGH))
     frames, times = [], []
     for n in range(round(REST * FPS)):

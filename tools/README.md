@@ -35,7 +35,7 @@ own copy of its banner at the top of its README, so copy the file there again wh
 the credits are not on the page now, but their scripts still work, and the wide banners use parts of the tiles.
 
 The rest is shared: `common.py` (sources, sizes, colours), `letters.py` (words as outlines), `svg.py` (animated SVG),
-`pixels.py` and `webp.py` (animated WebP), `droplet.py` (Groundjump's droplet, from the app's own formulas).
+`pixels.py` and `webp.py` (animated WebP), `terrain.py` (the made-up land under ARMOZE), `droplet.py` (Groundjump's droplet, from the app's own formulas).
 
 ## Rules that are easy to break
 
@@ -49,7 +49,7 @@ The rest is shared: `common.py` (sources, sizes, colours), `letters.py` (words a
   read on a phone. In a row of two, a phone shows the names, but the line below each name is too small to read there.
 - **Use real logos and icons from the project's repo.** The Craft app icons are MIT or Apache-2.0. The ArtCraft logo and "A"
   mark have their own licence, which does not allow use here.
-- Sources are fetched once into `_inputs/`, which git ignores. The map alone is 53 MB. Delete the folder to fetch them again.
+- Sources are fetched once into `_inputs/`, which git ignores. Delete the folder to fetch them again.
 
 ## Preview
 
