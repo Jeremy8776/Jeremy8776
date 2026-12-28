@@ -1,6 +1,6 @@
 # The pictures on the profile
 
-The profile is one long picture: linked scenes on top of each other, with no space between them. Nothing here runs on a
+The profile is one picture: the opening, three links, the projects two in a row, and a hello, with no space between them. Nothing here runs on a
 timer. Run it by hand, look at the result, then commit.
 
 ```
@@ -28,8 +28,9 @@ Jeremy's PC all of the Python parts are in `C:\Users\jerem\AppData\Local\hermes\
 | `scene_ending.py` | `credits.svg`, `hello.svg`, `link-*.svg` | The credits, a hello and three links |
 | `scene_banners.py` | `banners/` | Wide banners for the READMEs of Rust UI Live, Translater, Cairn, ParkMap and the Craft launcher |
 
-`banners/` is not shown on the profile. Each project has its own copy of its banner at the top of its README, so copy the file
-there again when you change a scene. The other projects use their scene from `assets/`.
+The profile shows the four wide project banners from `banners/`. The Craft launcher's one is only for that repo. Each project has its
+own copy of its banner at the top of its README, so copy the file there again when you change a scene. The small tiles and the
+credits are not on the page now, but their scripts still work, and the wide banners use parts of the tiles.
 
 The rest is shared: `common.py` (sources, sizes, colours), `letters.py` (words as outlines), `svg.py` (animated SVG),
 `pixels.py` and `webp.py` (animated WebP), `droplet.py` (Groundjump's droplet, from the app's own formulas).
@@ -41,7 +42,7 @@ The rest is shared: `common.py` (sources, sizes, colours), `letters.py` (words a
 - **Every scene must also be a good still picture**, for people who ask for less motion. An SVG does this by itself. A WebP
   has a second file, `*-still.webp`.
 - **No words smaller than 42 units** of a scene that is 1200 wide. `svg.py` stops with an error. Smaller words cannot be
-  read on a phone.
+  read on a phone. In a row of two, a phone shows the names, but the line below each name is too small to read there.
 - **Use real logos and icons from the project's repo.** The Craft app icons are MIT or Apache-2.0. The ArtCraft logo and "A"
   mark have their own licence, which does not allow use here.
 - Sources are fetched once into `_inputs/`, which git ignores. The map alone is 53 MB. Delete the folder to fetch them again.
